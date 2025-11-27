@@ -1,5 +1,5 @@
 import './App.css';
-import WeatherComponent from './components/WeatherComponent';
+import WeatherMainComponent from './components/WeatherMainComponent';
 import {BrowserRouter, NavLink, Route, Routes} from 'react-router-dom';
 
 
@@ -8,7 +8,7 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<WeatherComponent />} />
+          <Route path="/" element={<WeatherMainComponent />} />
         </Routes>
       </BrowserRouter>
     </div>

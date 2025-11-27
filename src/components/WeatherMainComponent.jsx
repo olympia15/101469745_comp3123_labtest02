@@ -6,7 +6,11 @@ export default class WeatherComponent extends Component {
 
 
     state = {
-        weatherData: []
+        city: "Toronto",
+        query: "",
+        weatherData: [],
+        loading: false,
+        error: null
     }
 
     componentDidMount(){
