@@ -1,6 +1,7 @@
 import React, {Component} from 'react';
 import axios from 'axios';
 import './WeatherComponent.css';
+import './WeatherCard.css';
 import WeatherCard from './WeatherCardComponent';
 
 export default class WeatherMain extends Component {
@@ -79,8 +80,9 @@ export default class WeatherMain extends Component {
         const {weatherData, loading, error, query: searchInput} = this.state;
 
         return (
-            <div className="weather-app-container">
+            <div className="weather-container">
                 <div className="content-wrapper">
+                    
                     {/* header */}
                     <header className="header">
                         <div className="header-content">
@@ -115,6 +117,7 @@ export default class WeatherMain extends Component {
                     {/* weather display */}
                     {weatherData && !loading && (
                         <div className="weather-card">
+                            
                             {/* location */}
                             <div className="location-header">
                                 <h2 className="location-text">
@@ -122,44 +125,27 @@ export default class WeatherMain extends Component {
                                 </h2>
                             </div>
 
-                            {/* weather info */}
-                            <div className="main-weather">
-                                <img
-                                    src={`https://openweathermap.org/img/wn/${weatherData.weather[0].icon}@4x.png`}
-                                    className="weather-icon"
-                                />
-                                <p className="temperature">
-                                    {Math.round(weatherData.main.temp)}°C
-                                </p>
-                                <p className="condition">
-                                    {weatherData.weather[0].description}
-                                </p>
-                                <p className="feels-like">
-                                    Feels like {Math.round(weatherData.main.feels_like)}°C
-                                </p>
-                            </div>
-
                             {/* weather detail grid with props from WeatherCard child component */}
                             <div className="weather-grid">
                                 <WeatherCard
                                     icon="01d"
                                     label="Temperature"
-                                    value={`${Math.round(weatherData.main.temp)}°C`}
+                                    details={`${weatherData.main.temp} °C`}
                                 />
                                 <WeatherCard
                                     icon="50d"
                                     label="Humidity"
-                                    value={`${weatherData.main.humidity}%`}
+                                    details={`${weatherData.main.humidity} %`}
                                 />
                                 <WeatherCard
                                     icon="01d"
                                     label="Pressure"
-                                    value={`${weatherData.main.pressure} hPa`}
+                                    details={`${weatherData.main.pressure} hPa`}
                                 />
                                 <WeatherCard
                                     icon={weatherData.weather[0].icon}
                                     label="Description"
-                                    value={weatherData.weather[0].description}
+                                    details={weatherData.weather[0].description}
                                 />
                             </div>
                         </div>
@@ -167,9 +153,9 @@ export default class WeatherMain extends Component {
 
                     {/* default display */}
                     {!weatherData && !loading && !error && (
-                        <div className="instructions-container">
-                            <p className="instructions-welcome">Welcome!</p>
-                            <p className="instructions-text">
+                        <div className="default-display-container">
+                            <p className="default-display-welcome">Welcome!</p>
+                            <p className="default-display-text">
                                 Enter a city name above to see the current weather conditions.
                             </p>
                         </div>
