@@ -7,7 +7,6 @@ const WeatherCard = ({ iconCode, label, details }) => {
         <div className="weather-detail-card">
             <img 
                 src={`https://openweathermap.org/img/wn/${iconCode}.png`} 
-                className="card-icon-img"
             />
             <p className="card-label">{label}</p>
             <p className="card-value">{details}</p>

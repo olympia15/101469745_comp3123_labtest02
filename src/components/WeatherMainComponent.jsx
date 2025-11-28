@@ -1,7 +1,6 @@
 import React, {Component} from 'react';
 import axios from 'axios';
 import './WeatherComponent.css';
-import './WeatherCard.css';
 import WeatherCard from './WeatherCardComponent';
 
 export default class WeatherMain extends Component {

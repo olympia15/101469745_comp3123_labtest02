@@ -26,12 +26,12 @@
 .header-title {
     font-size: 48px;
     font-weight: bold;
-    color: white;
+    color: black;
     margin: 0;
 }
 
 .header-subtitle {
-    color: white;
+    color: black;
     font-size: 18px;
 }
 
